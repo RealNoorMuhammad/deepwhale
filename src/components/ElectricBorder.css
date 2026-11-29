@@ -1,0 +1,12 @@
+.electric-border {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.electric-border__canvas {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  pointer-events: none;
+}
