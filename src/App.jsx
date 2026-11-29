@@ -445,8 +445,11 @@ function App() {
           >
             <ElectricBorder
               className="contract__panel"
-              borderRadius={28}
+              borderRadius={20}
               {...ELECTRIC}
+              chaos={0.35}
+              intensity={0.85}
+              glow={0.75}
             >
               <p className="contract__label">Contract Address</p>
               <div className="contract__box">

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import {
   motion,
   AnimatePresence,
@@ -19,11 +20,16 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const [active, setActive] = useState('home')
   const [scrolled, setScrolled] = useState(false)
+  const [mounted, setMounted] = useState(false)
   const { scrollY } = useScroll()
 
   useMotionValueEvent(scrollY, 'change', (y) => {
     setScrolled(y > 24)
   })
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     const sections = NAV.map((item) => document.getElementById(item.id)).filter(
@@ -57,6 +63,128 @@ export default function Navbar() {
     const el = document.querySelector(href)
     if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
+
+  const mobileDock =
+    mounted &&
+    createPortal(
+      <>
+        <motion.button
+          className={`nav__toggle ${menuOpen ? 'is-active' : ''}`}
+          type="button"
+          aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((v) => !v)}
+          whileTap={{ scale: 0.92 }}
+        >
+          <span className="nav__toggle-ring" aria-hidden="true" />
+          <span className="nav__toggle-bars" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+        </motion.button>
+
+        <AnimatePresence>
+          {menuOpen && (
+            <>
+              <motion.button
+                type="button"
+                className="nav__scrim"
+                aria-label="Close menu"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                onClick={() => setMenuOpen(false)}
+              />
+
+              <motion.nav
+                className="nav__mobile"
+                initial={{ opacity: 0, y: '100%' }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: '110%' }}
+                transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="nav__mobile-handle" aria-hidden="true" />
+                <div className="nav__mobile-shine" aria-hidden="true" />
+                <div className="nav__mobile-glow" aria-hidden="true" />
+                <div className="nav__mobile-bubbles" aria-hidden="true">
+                  {Array.from({ length: 10 }, (_, i) => (
+                    <span key={i} style={{ '--i': i }} />
+                  ))}
+                </div>
+
+                <div className="nav__mobile-head">
+                  <p className="nav__mobile-eyebrow">Deep Whale</p>
+                  <h3>Navigate the depths</h3>
+                </div>
+
+                <motion.div
+                  className="nav__mobile-list"
+                  initial="hidden"
+                  animate="show"
+                  variants={{
+                    hidden: {},
+                    show: {
+                      transition: { staggerChildren: 0.07, delayChildren: 0.12 },
+                    },
+                  }}
+                >
+                  {NAV.map((item) => (
+                    <motion.a
+                      key={item.href}
+                      href={item.href}
+                      className={active === item.id ? 'is-active' : ''}
+                      onClick={(e) => {
+                        e.preventDefault()
+                        goTo(item.href, item.id)
+                      }}
+                      variants={{
+                        hidden: { opacity: 0, y: 18 },
+                        show: { opacity: 1, y: 0 },
+                      }}
+                      whileTap={{ scale: 0.985 }}
+                    >
+                      <span className="nav__mobile-num">{item.num}</span>
+                      <span className="nav__mobile-label">{item.label}</span>
+                      <span className="nav__mobile-arrow" aria-hidden="true">
+                        →
+                      </span>
+                      {active === item.id && (
+                        <motion.span
+                          className="nav__mobile-active"
+                          layoutId="mobile-active"
+                          transition={{
+                            type: 'spring',
+                            stiffness: 380,
+                            damping: 30,
+                          }}
+                        />
+                      )}
+                    </motion.a>
+                  ))}
+                </motion.div>
+
+                <motion.a
+                  className="nav__cta nav__cta--mobile"
+                  href={LINKS.telegram}
+                  target="_blank"
+                  rel="noreferrer"
+                  initial={{ opacity: 0, y: 12 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.36 }}
+                  whileTap={{ scale: 0.97 }}
+                >
+                  <FaTelegramPlane aria-hidden="true" />
+                  Join Community
+                </motion.a>
+              </motion.nav>
+            </>
+          )}
+        </AnimatePresence>
+      </>,
+      document.body,
+    )
 
   return (
     <>
@@ -128,120 +256,7 @@ export default function Navbar() {
         </div>
       </motion.header>
 
-      <motion.button
-        className={`nav__toggle ${menuOpen ? 'is-active' : ''}`}
-        type="button"
-        aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-        aria-expanded={menuOpen}
-        onClick={() => setMenuOpen((v) => !v)}
-        whileTap={{ scale: 0.92 }}
-      >
-        <span className="nav__toggle-ring" aria-hidden="true" />
-        <span className="nav__toggle-bars" aria-hidden="true">
-          <i />
-          <i />
-          <i />
-        </span>
-      </motion.button>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <>
-            <motion.button
-              type="button"
-              className="nav__scrim"
-              aria-label="Close menu"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={() => setMenuOpen(false)}
-            />
-
-            <motion.nav
-              className="nav__mobile"
-              initial={{ opacity: 0, y: '100%' }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: '110%' }}
-              transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <div className="nav__mobile-handle" aria-hidden="true" />
-              <div className="nav__mobile-shine" aria-hidden="true" />
-              <div className="nav__mobile-glow" aria-hidden="true" />
-              <div className="nav__mobile-bubbles" aria-hidden="true">
-                {Array.from({ length: 10 }, (_, i) => (
-                  <span key={i} style={{ '--i': i }} />
-                ))}
-              </div>
-
-              <div className="nav__mobile-head">
-                <p className="nav__mobile-eyebrow">Deep Whale</p>
-                <h3>Navigate the depths</h3>
-              </div>
-
-              <motion.div
-                className="nav__mobile-list"
-                initial="hidden"
-                animate="show"
-                variants={{
-                  hidden: {},
-                  show: {
-                    transition: { staggerChildren: 0.07, delayChildren: 0.12 },
-                  },
-                }}
-              >
-                {NAV.map((item) => (
-                  <motion.a
-                    key={item.href}
-                    href={item.href}
-                    className={active === item.id ? 'is-active' : ''}
-                    onClick={(e) => {
-                      e.preventDefault()
-                      goTo(item.href, item.id)
-                    }}
-                    variants={{
-                      hidden: { opacity: 0, y: 18 },
-                      show: { opacity: 1, y: 0 },
-                    }}
-                    whileTap={{ scale: 0.985 }}
-                  >
-                    <span className="nav__mobile-num">{item.num}</span>
-                    <span className="nav__mobile-label">{item.label}</span>
-                    <span className="nav__mobile-arrow" aria-hidden="true">
-                      →
-                    </span>
-                    {active === item.id && (
-                      <motion.span
-                        className="nav__mobile-active"
-                        layoutId="mobile-active"
-                        transition={{
-                          type: 'spring',
-                          stiffness: 380,
-                          damping: 30,
-                        }}
-                      />
-                    )}
-                  </motion.a>
-                ))}
-              </motion.div>
-
-              <motion.a
-                className="nav__cta nav__cta--mobile"
-                href={LINKS.telegram}
-                target="_blank"
-                rel="noreferrer"
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.36 }}
-                whileTap={{ scale: 0.97 }}
-              >
-                <FaTelegramPlane aria-hidden="true" />
-                Join Community
-              </motion.a>
-            </motion.nav>
-          </>
-        )}
-      </AnimatePresence>
+      {mobileDock}
     </>
   )
 }

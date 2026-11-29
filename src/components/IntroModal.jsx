@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'motion/react'
 import { FaVolumeHigh, FaVolumeXmark } from 'react-icons/fa6'
 import { useMusic } from '../MusicContext.jsx'
@@ -6,6 +7,11 @@ import './IntroModal.css'
 
 export default function IntroModal() {
   const { entered, playing, muted, enterWithMusic, toggleMute } = useMusic()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     if (!entered) {
@@ -18,7 +24,9 @@ export default function IntroModal() {
     return undefined
   }, [entered])
 
-  return (
+  if (!mounted) return null
+
+  return createPortal(
     <>
       <AnimatePresence>
         {!entered && (
@@ -79,6 +87,7 @@ export default function IntroModal() {
           )}
         </button>
       )}
-    </>
+    </>,
+    document.body,
   )
 }

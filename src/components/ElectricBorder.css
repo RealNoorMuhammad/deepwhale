@@ -8,5 +8,5 @@
   position: absolute;
   z-index: 2;
   display: block;
-  pointer-events: none;
+  pointer-events: none !important;
 }

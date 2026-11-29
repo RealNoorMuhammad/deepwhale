@@ -25,6 +25,7 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
   max-width: 100%;
+  scroll-padding-bottom: 6rem;
 }
 
 body {
