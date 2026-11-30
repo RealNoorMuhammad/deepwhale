@@ -4,9 +4,14 @@
   overflow: visible;
 }
 
+.electric-border > *:not(.electric-border__canvas) {
+  position: relative;
+  z-index: 3;
+}
+
 .electric-border__canvas {
   position: absolute;
-  z-index: 2;
+  z-index: 1;
   display: block;
   pointer-events: none !important;
 }

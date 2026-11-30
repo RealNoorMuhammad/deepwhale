@@ -175,8 +175,8 @@
 
 @media (max-width: 760px) {
   .music-toggle {
-    right: 0.9rem;
-    bottom: 0.9rem;
+    right: max(0.85rem, env(safe-area-inset-right, 0px));
+    bottom: max(0.85rem, env(safe-area-inset-bottom, 0px));
     width: 52px;
     height: 52px;
     border-radius: 50%;
