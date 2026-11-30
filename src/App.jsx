@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react'
 import { motion, useScroll, useTransform } from 'motion/react'
 import { FaTelegramPlane } from 'react-icons/fa'
 import { FaXTwitter } from 'react-icons/fa6'
-import { HiOutlineTerminal } from 'react-icons/hi'
+import { HiOutlineCommandLine } from 'react-icons/hi2'
 import Navbar from './Navbar.jsx'
 import GlowCursor from './components/GlowCursor.jsx'
 import ElectricBorder from './components/ElectricBorder.jsx'
@@ -42,13 +42,13 @@ function makeBubbles(count) {
   })
 }
 
-const CONTRACT = '<Your Contract Address Here>'
+const CONTRACT = LINKS.contract
 
 const STEPS = [
   {
     step: '01',
-    title: 'Enter the Launchpad',
-    text: 'Open Deep Launchpad and descend into the gate.',
+    title: 'Enter Deep Liquidity',
+    text: 'Open Deep Liquidity and descend into the $WHALE gate.',
     icon: (
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <path
@@ -244,7 +244,7 @@ const FAQS = [
   },
   {
     q: 'Where can I buy $WHALE?',
-    a: 'Use the Deep Launchpad flow: connect your Solana wallet, swap for $WHALE, then hold as the journey unfolds.',
+    a: '$WHALE is live on Deep Liquidity. Connect your Solana wallet, buy $WHALE, then hold as the journey unfolds.',
   },
   {
     q: 'Is liquidity burned?',
@@ -383,11 +383,16 @@ function App() {
             </p>
             <p className="hero__tag">GO DEEPER. TOGETHER.</p>
             <div className="hero__actions">
-              <a className="btn-buy" href="#how-to-buy">
+              <a
+                className="btn-buy"
+                href={LINKS.buy}
+                target="_blank"
+                rel="noreferrer"
+              >
                 <span className="btn-buy__shine" aria-hidden="true" />
                 <span className="btn-buy__label">Buy Now</span>
                 <span className="btn-buy__arrow" aria-hidden="true">
-                  ↓
+                  →
                 </span>
               </a>
               <a
@@ -397,7 +402,7 @@ function App() {
                 rel="noreferrer"
               >
                 <span className="btn-trade__glow" aria-hidden="true" />
-                <HiOutlineTerminal aria-hidden="true" />
+                <HiOutlineCommandLine aria-hidden="true" />
                 <span>Trade Bot</span>
               </a>
             </div>
@@ -460,6 +465,10 @@ function App() {
                 </button>
               </div>
               <div className="contract__meta">
+                <div className="contract__badge contract__badge--live">
+                  <span className="contract__dot" aria-hidden="true" />
+                  <span>LAUNCHED</span>
+                </div>
                 <div className="contract__badge">
                   <ShieldIcon />
                   <span>LP BURNED</span>
@@ -469,6 +478,14 @@ function App() {
                   <span>SOLANA</span>
                 </div>
               </div>
+              <a
+                className="contract__buy"
+                href={LINKS.buy}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Buy on Deep Liquidity
+              </a>
             </ElectricBorder>
           </motion.div>
         </section>
@@ -643,7 +660,7 @@ function App() {
               rel="noreferrer"
               aria-label="Deep Terminal Bot"
             >
-              <HiOutlineTerminal aria-hidden="true" />
+              <HiOutlineCommandLine aria-hidden="true" />
             </a>
           </div>
         </div>
